@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyShop - E-Commerce Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+    header { background: #1e88e5; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+    section { padding: 30px; display: none; background: white; margin: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    section.active { display: block; }
+    h2 { color: #1e88e5; }
+    form { max-width: 400px; margin: 10px auto; display: flex; flex-direction: column; }
+    label { margin-top: 10px; }
+    input, textarea, select { padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    button { margin-top: 15px; padding: 10px; background: #1e88e5; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .product-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .product { background: #fff; padding: 10px; border-radius: 5px; width: 200px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .product img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+    .error { color: red; font-size: 0.9em; }
+    footer { text-align: center; padding: 20px; background: #1e88e5; color: white; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MyShop</h1>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('products')">Products</a></li>
+        <li><a href="#" onclick="showSection('register')">Register</a></li>
+        <li><a href="#" onclick="showSection('login')">Login</a></li>
+        <li><a href="#" onclick="showSection('orders')">Orders</a></li>
+        <li><a href="#" onclick="showSection('wishlist')">Wishlist</a></li>
+        <li><a href="#" onclick="showSection('reviews')">Reviews</a></li>
+        <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+        <li><a href="#" onclick="showSection('reports')">Reports</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section id="home" class="active">
+    <h2>Welcome to MyShop</h2>
+    <p>Your one-stop online shopping portal for electronics, fashion, and more.</p>
+    <img src="https://cdn.pixabay.com/photo/2016/11/29/12/54/shopping-1866169_1280.jpg" alt="Shopping" width="100%">
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <h2>Product Items</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://m.media-amazon.com/images/I/71KVeH3xzJL._AC_UL480_FMwebp_QL65_.jpg" alt="Phone">
+        <p><b>Smartphone</b><br>$499</p>
+      </div>
+      <div class="product">
+        <img src="https://m.media-amazon.com/images/I/61oK-S2LugL._AC_UL480_FMwebp_QL65_.jpg" alt="Headphones">
+        <p><b>Headphones</b><br>$99</p>
+      </div>
+      <div class="product">
+        <img src="https://m.media-amazon.com/images/I/71tK6yzVZRL._AC_UL480_FMwebp_QL65_.jpg" alt="Laptop">
+        <p><b>Laptop</b><br>$899</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register">
+    <h2>User Registration</h2>
+    <form id="registerForm" onsubmit="return validateRegister()">
+      <label>Full Name</label>
+      <input type="text" id="name" required>
+      <label>Email</label>
+      <input type="email" id="email" required>
+      <label>Phone</label>
+      <input type="text" id="phone" required>
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <label>Confirm Password</label>
+      <input type="password" id="confirm" required>
+      <div class="error" id="regError"></div>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <h2>User Login</h2>
+    <form id="loginForm" onsubmit="return validateLogin()">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required>
+      <label>Password</label>
+      <input type="password" id="loginPassword" required>
+      <div class="error" id="loginError"></div>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="orders">
+    <h2>My Orders</h2>
+    <ul>
+      <li>Order #1001 - Smartphone - $499 - <b>Delivered</b></li>
+      <li>Order #1002 - Headphones - $99 - <b>Shipped</b></li>
+    </ul>
+  </section>
+
+  <!-- WISHLIST -->
+  <section id="wishlist">
+    <h2>My Wishlist</h2>
+    <ul>
+      <li>Laptop - $899 - <button>Add to Cart</button></li>
+    </ul>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <h2>Customer Comments & Reviews</h2>
+    <p><b>John:</b> Great products and fast delivery! ⭐⭐⭐⭐⭐</p>
+    <p><b>Sara:</b> Loved the quality! ⭐⭐⭐⭐</p>
+    <form>
+      <label>Your Review</label>
+      <textarea placeholder="Write your comment..."></textarea>
+      <button>Submit Review</button>
+    </form>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Customer Care / Contact Us</h2>
+    <p>Email: support@myshop.com</p>
+    <p>Phone: +1-800-555-1234</p>
+    <form>
+      <label>Name</label>
+      <input type="text" required>
+      <label>Email</label>
+      <input type="email" required>
+      <label>Message</label>
+      <textarea rows="4" required></textarea>
+      <button>Submit Query</button>
+    </form>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="reports">
+    <h2>Reports</h2>
+    <p><b>Total Orders:</b> 25</p>
+    <p><b>Total Spend:</b> $3,499</p>
+    <p><b>Favorite Category:</b> Electronics</p>
+    <img src="https://cdn.dribbble.com/userupload/16840248/file/original-b204a65bf25816732bbf351ac2098243.png" alt="Report" width="100%">
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyShop E-Commerce Portal</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function validateRegister() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      const error = document.getElementById("regError");
+      error.textContent = "";
+
+      if (name.length < 3) { error.textContent = "Name too short."; return false; }
+      if (!/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)) { error.textContent = "Invalid email."; return false; }
+      if (!/^[0-9]{10}$/.test(phone)) { error.textContent = "Phone must be 10 digits."; return false; }
+      if (pass.length < 6) { error.textContent = "Password must be at least 6 characters."; return false; }
+      if (pass !== confirm) { error.textContent = "Passwords do not match."; return false; }
+      alert("Registration successful!");
+      return false;
+    }
+
+    function validateLogin() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const error = document.getElementById("loginError");
+      error.textContent = "";
+
+      if (!/^[^@]+@[^@]+\.[a-z]{2,}$/.test(email)) { error.textContent = "Invalid email."; return false; }
+      if (pass.length < 6) { error.textContent = "Invalid password."; return false; }
+      alert("Login successful!");
+      return false;
+    }
+  </script>
+
+</body>
+</html>
+
